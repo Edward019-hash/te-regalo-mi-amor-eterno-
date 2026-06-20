@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>✦ Edward-Night ✦ Ramo de Amor</title>
+
+    <!-- Fuentes elegantes -->
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Pacifico&family=Caveat:wght@700&family=Montserrat:wght@400;600&display=swap" rel="stylesheet">
+
+    <style>
+        /* ✦ Hecho por Edward-Night ✦ */
+        *,
+        *::after,
+        *::before {
+          padding: 0;
+          margin: 0;
+          box-sizing: border-box;
+        }
+
+        :root {
+          --dark-color: #0a0618;
+          --fl-speed: 0.8s;
+          --speed-leaf: 2s;
+          --primary-purple: #a855f7;
+          --secondary-purple: #7c3aed;
+          --text-light: #e9d5ff;
+          --bg-dark: #0a0618;
+          --bg-light: #f0e6ff;
+          --text-dark: #4a1a6b;
+        }
+
+        body {
+          display: flex;
+          align-items: flex-end;
+          justify-content: center;
+          min-height: 100vh;
+          background-color: var(--bg-dark);
+          overflow: hidden;
+          perspective: 1000px;
+          font-family: 'Playfair Display', serif;
+          touch-action: manipulation;
+        }
+
+        /* === ESTADO CLARO / ROMÁNTICO === */
+        body.theme-light {
+          background: linear-gradient(135deg, #f0e6ff, #f8f0ff);
+        }
+        body.theme-light .night {
+          background: transparent;
+        }
+        body.theme-light .credits,
+        body.theme-light .letter-text,
+        body.theme-light .letter-title,
+        body.theme-light .floating-word {
+          color: #7c3aed !important;
+        }
+        body.theme-light .firefly {
+          background: #a855f7;
+          box-shadow: 0 0 8px #7c3aed;
+        }
+
+        body.theme-romantic {
+          background: radial-gradient(ellipse at top, #1a0033, #0a0618), 
+                      radial-gradient(ellipse at bottom, #4a0080, #0a0618);
+        }
+        body.theme-romantic .firefly {
+          background: #ec4899;
+          box-shadow: 0 0 10px #d946ef;
+        }
+        body.theme-romantic .petal,
+        body.theme-romantic .sunflower {
+          filter: hue-rotate(280deg) brightness(1.2);
+        }
+        body.theme-romantic .floating-word {
+          color: #c084fc !important;
+          text-shadow: 0 0 10px #a855f7;
+        }
+
+        /* === FONDO NOCTURNO === */
+        .night {
+          position: fixed;
+          left: 50%;
+          top: 0;
+          transform: translateX(-50%);
+          width: 100%;
+          height: 100%;
+          filter: blur(0.1vmin);
+          background-image: radial-gradient(
+              ellipse at top,
+              transparent 0%,
+              var(--bg-dark)
+            ),
+            radial-gradient(
+              ellipse at bottom,
+              var(--bg-dark),
+              rgba(168, 85, 247, 0.2)
+            ),
+            repeating-linear-gradient(
+              220deg,
+              rgb(10, 6, 24) 0px,
+              rgb(10, 6, 24) 19px,
+              transparent 19px,
+              transparent 22px
+            ),
+            repeating-linear-gradient(
+              189deg,
+              rgb(10, 6, 24) 0px,
+              rgb(10, 6, 24) 19px,
+              transparent 19px,
+              transparent 22px
+            ),
+            repeating-linear-gradient(
+              148deg,
+              rgb(10, 6, 24) 0px,
+              rgb(10, 6, 24) 19px,
+              transparent 19px,
+              transparent 22px
+            ),
+            linear-gradient(90deg, #a855f7, #7c3aed);
+        }
+
+        /* === LUCIÉRNAGAS === */
+        .fireflies {
+          position: fixed;
+          top: 0;
+          left: 0;
+          width: 100%;
+          height: 100%;
+          pointer-events: none;
+          z-index: 1;
+        }
+
+        .firefly {
+          position: absolute;
+          width: 6px;
+          height: 6px;
+          background: #c084fc;
+          border-radius: 50%;
+          box-shadow: 0 0 10px 2px #a855f7;
+          opacity: 0;
+          animation: float-glow 6s infinite ease-in-out;
+        }
+
+        @keyframes float-glow {
+          0% { transform: translateY(0) translateX(0); opacity: 0; }
+          10% { opacity: 1; }
+          50% { transform: translateY(-40px) translateX(20px); opacity: 0.8; }
+          90% { opacity: 0.6; }
+          100% { transform: translateY(-80px) translateX(40px); opacity: 0; }
+        }
+
+        /* === PETALOS Y ELEMENTOS FLOTANTES === */
+        .floating-elements {
+          position: fixed;
+          top: 0;
+          left: 0;
+          width: 100%;
+          height: 100%;
+          pointer-events: none;
+          z-index: 1;
+        }
+
+        .petal, .sunflower, .floating-word {
+          position: absolute;
+          opacity: 0.8;
+          pointer-events: none;
+        }
+
+        .sunflower {
+          width: 18px;
+          height: 18px;
+          background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="%23a855f7"><path d="M12 2C8.13 2 5 5.13 5 9c0 3.87 3.13 7 7 7s7-3.13 7-7c0-3.87-3.13-7-7-7zm0 10c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5z"/><circle cx="12" cy="9" r="2" fill="%23000"/></svg>') no-repeat center/contain;
+        }
+
+        .floating-word {
+          font-family: 'Caveat', cursive;
+          font-size: 1.5rem;
+          color: #c084fc;
+          text-shadow: 0 0 8px #a855f7, 0 0 15px #7c3aed;
+          animation: sparkle 2s infinite;
+        }
+
+        @keyframes sparkle {
+          0%, 100% { text-shadow: 0 0 8px #a855f7, 0 0 15px #7c3aed; }
+          50% { text-shadow: 0 0 12px #c084fc, 0 0 20px #a855f7, 0 0 30px #7c3aed; }
+        }
+
+        @keyframes fall-sway {
+          0% { transform: translateY(-50px) rotate(0deg); opacity: 0; }
+          10% { opacity: 0.8; }
+          90% { opacity: 0.3; }
+          100% { transform: translateY(100vh) rotate(360deg); opacity: 0; }
+        }
+
+        /* === TULIPANES === */
+        .flowers { position: relative; transform: scale(0.7); z-index: 2; }
+        .flower { position: absolute; bottom: 15vmin; transform-origin: bottom center; z-index: 50; }
+
+        /* [Tu CSS original de los tulipanes aquí] */
+
+        /* === CARTA DECORADA === */
+        .letter-container {
+          position: fixed;
+          top: 12%;
+          left: 50%;
+          transform: translateX(-50%) scale(0.8);
+          width: 90%;
+          max-width: 520px;
+          background: rgba(10, 6, 24, 0.85);
+          backdrop-filter: blur(12px);
+          border-radius: 20px;
+          padding: 25px;
+          box-shadow: 0 10px 40px rgba(168, 85, 247, 0.3), inset 0 0 2px rgba(168, 85, 247, 0.3);
+          border: 2px solid rgba(168, 85, 247, 0.4);
+          z-index: 100;
+          opacity: 0;
+          transition: all 1.8s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+          font-family: 'Playfair Display', serif;
+          color: var(--text-light);
+          text-align: center;
+          display: none;
+          overflow: hidden;
+        }
+
+        .letter-container.visible {
+          opacity: 1;
+          transform: translateX(-50%) scale(1);
+          display: block;
+        }
+
+        .letter-container::before {
+          content: '✦';
+          position: absolute;
+          top: -10px;
+          left: 50%;
+          transform: translateX(-50%);
+          font-size: 2rem;
+          color: #c084fc;
+          text-shadow: 0 0 20px #a855f7;
+          z-index: 101;
+        }
+
+        .letter-title {
+          font-family: 'Caveat', cursive;
+          font-size: 3rem;
+          color: #c084fc;
+          margin-bottom: 20px;
+          letter-spacing: 1px;
+          text-shadow: 0 2px 4px rgba(0,0,0,0.5), 0 0 10px rgba(168, 85, 247, 0.5);
+        }
+
+        .letter-text {
+          font-size: 1.3rem;
+          line-height: 2;
+          white-space: pre-line;
+          color: #e9d5ff;
+          text-shadow: 0 1px 3px rgba(0,0,0,0.7);
+          font-style: italic;
+        }
+
+        .signature {
+          font-family: 'Dancing Script', cursive;
+          font-size: 2.2rem;
+          color: #c084fc;
+          margin-top: 25px;
+          text-align: right;
+          font-weight: bold;
+          text-shadow: 0 0 15px rgba(168, 85, 247, 0.5);
+        }
+
+        /* === MENÚ DE 3 RAYITAS === */
+        .menu-btn {
+          position: fixed;
+          top: 15px;
+          left: 15px;
+          width: 40px;
+          height: 40px;
+          background: rgba(10, 6, 24, 0.8);
+          border-radius: 50%;
+          display: flex;
+          flex-direction: column;
+          justify-content: center;
+          align-items: center;
+          z-index: 200;
+          cursor: pointer;
+          box-shadow: 0 0 10px rgba(168, 85, 247, 0.5);
+          border: 1px solid rgba(168, 85, 247, 0.3);
+        }
+
+        .menu-btn span {
+          display: block;
+          width: 20px;
+          height: 2px;
+          background: #c084fc;
+          margin: 2px 0;
+          transition: 0.3s;
+        }
+
+        .menu {
+          position: fixed;
+          top: 0;
+          left: -300px;
+          width: 280px;
+          height: 100vh;
+          background: rgba(10, 6, 24, 0.95);
+          backdrop-filter: blur(10px);
+          z-index: 199;
+          transition: left 0.4s ease;
+          padding: 60px 20px 20px;
+          color: #e9d5ff;
+          font-family: 'Montserrat', sans-serif;
+          overflow-y: auto;
+          border-right: 2px solid rgba(168, 85, 247, 0.3);
+        }
+
+        .menu.open {
+          left: 0;
+        }
+
+        .menu-close {
+          position: absolute;
+          top: 20px;
+          right: 20px;
+          font-size: 1.5rem;
+          cursor: pointer;
+          color: #c084fc;
+        }
+
+        .menu h3 {
+          color: #c084fc;
+          margin: 20px 0 10px;
+          text-shadow: 0 0 10px rgba(168, 85, 247, 0.3);
+        }
+
+        .menu button {
+          background: linear-gradient(135deg, #7c3aed, #a855f7);
+          border: none;
+          padding: 10px 15px;
+          border-radius: 8px;
+          color: #fff;
+          font-weight: bold;
+          margin: 5px 0;
+          cursor: pointer;
+          width: 100%;
+          transition: all 0.3s ease;
+        }
+
+        .menu button:hover {
+          transform: scale(1.02);
+          box-shadow: 0 0 20px rgba(168, 85, 247, 0.3);
+        }
+
+        .menu input, .menu select {
+          width: 100%;
+          padding: 8px;
+          margin: 5px 0;
+          border-radius: 5px;
+          border: 1px solid rgba(168, 85, 247, 0.3);
+          background: #1a0b2e;
+          color: #e9d5ff;
+        }
+
+        /* CRÉDITOS EDWARD-NIGHT */
+        .credits {
+          position: fixed;
+          bottom: 20px;
+          left: 50%;
+          transform: translateX(-50%);
+          font-family: 'Pacifico', cursive;
+          font-size: 1.3rem;
+          color: #c084fc;
+          z-index: 100;
+          text-shadow: 0 0 10px #a855f7, 0 0 20px #7c3aed;
+          animation: pulse-purple 2s infinite alternate;
+          background: rgba(10, 6, 24, 0.5);
+          backdrop-filter: blur(5px);
+          padding: 8px 25px;
+          border-radius: 50px;
+          border: 1px solid rgba(168, 85, 247, 0.2);
+        }
+
+        @keyframes pulse-purple {
+          from { opacity: 0.8; text-shadow: 0 0 10px #a855f7; }
+          to { opacity: 1; text-shadow: 0 0 20px #c084fc, 0 0 30px #7c3aed; }
+        }
+
+        @media (max-width: 480px) {
+          .letter-container { width: 95%; padding: 20px; }
+          .letter-title { font-size: 2.5rem; }
+          .letter-text { font-size: 1.1rem; line-height: 1.8; }
+          .signature { font-size: 1.8rem; }
+          .credits { font-size: 0.9rem; padding: 6px 15px; bottom: 15px; }
+        }
+    </style>
+</head>
+<body class="not-loaded theme-dark">
+  <!-- Menú de 3 rayitas -->
+  <div class="menu-btn" id="menuBtn">
+    <span></span>
+    <span></span>
+    <span></span>
+  </div>
+
+  <div class="menu" id="menu">
+    <div class="menu-close" onclick="document.getElementById('menu').classList.remove('open')">×</div>
+    <h3>✦ Configuraciones</h3>
+    
+    <h4>Tema</h4>
+    <button onclick="setTheme('dark')">🌙 Oscuro</button>
+    <button onclick="setTheme('light')">☀️ Claro</button>
+    <button onclick="setTheme('romantic')">💜 Romántico</button>
+
+    <h4>Música</h4>
+    <button onclick="toggleMusic()">🎵 Reproducir/Pausar</button>
+
+    <h4>Brillo (%)</h4>
+    <input type="range" min="50" max="100" value="90" oninput="adjustBrightness(this.value)" />
+
+    <h4>Tamaño Letra</h4>
+    <select onchange="changeFontSize(this.value)">
+      <option value="1">Pequeña</option>
+      <option value="1.2" selected>Mediana</option>
+      <option value="1.5">Grande</option>
+    </select>
+
+    <h4>Efectos</h4>
+    <button onclick="enableTouchEffects()">✨ Activar efectos</button>
+
+    <h4>Acciones</h4>
+    <button onclick="location.reload()">♻️ Reiniciar</button>
+
+    <p style="margin-top:20px;font-size:0.8rem;color:#c084fc;">
+      ✦ Hecho por Edward-Night ✦
+    </p>
+  </div>
+
+  <!-- Fondo estrellado -->
+  <div class="night"></div>
+
+  <!-- Luciérnagas -->
+  <div class="fireflies" id="fireflies"></div>
+
+  <!-- Elementos flotantes -->
+  <div class="floating-elements" id="floatingElements"></div>
+
+  <!-- CARTA -->
+  <div id="letter" class="letter-container">
+    <div class="letter-title">💜 Para Ti, Mi Amor 💜</div>
+    <div id="letter-text" class="letter-text"></div>
+    <div class="signature">— Con cada latido, te regalo mi amor eterno 🌟</div>
+  </div>
+
+  <!-- RAMO DE TULIPANES -->
+  <div class="flowers">
+    <!-- [Inserta aquí tu HTML original de los tulipanes] -->
+  </div>
+
+  <div class="ramo">
+    <img src="https://github.com/Baque2005/public-files/blob/main/2025/240ac6a013e67096cb3c12002d928aa3.png?raw=true" alt="Ramo de flores">
+    <div class="montes">
+      <svg class="monte monte-izq" viewBox="0 0 120 60" width="120" height="60">
+        <path d="M0,60 Q30,10 60,60 Q90,30 120,60 Z" fill="#4a7c23" opacity="0.85"/>
+        <path d="M10,60 Q35,25 60,60 Q80,40 110,60 Z" fill="#6b8e23" opacity="0.7"/>
+      </svg>
+      <svg class="monte monte-der" viewBox="0 0 120 60" width="120" height="60">
+        <path d="M0,60 Q30,30 60,60 Q90,10 120,60 Z" fill="#4a7c23" opacity="0.85"/>
+        <path d="M10,60 Q40,40 60,60 Q85,25 110,60 Z" fill="#8fcf5a" opacity="0.7"/>
+      </svg>
+    </div>
+  </div>
+
+  <!-- CRÉDITOS -->
+  <div class="credits">✦ Hecho por Edward-Night ✦</div>
+
+  <!-- AUDIO -->
+  <audio id="music" loop>
+    <source src="https://cdn.pixabay.com/audio/2021/08/31/audio_862373345.mp3" type="audio/mpeg">
+  </audio>
+
+  <script>
+    // ✦ Hecho por Edward-Night ✦
+    const music = document.getElementById('music');
+    let effectsEnabled = true;
+
+    // Generar luciérnagas
+    const fireflies = document.getElementById('fireflies');
+    for (let i = 0; i < 12; i++) {
+      const ff = document.createElement('div');
+      ff.classList.add('firefly');
+      ff.style.top = Math.random() * 100 + 'vh';
+      ff.style.left = Math.random() * 100 + 'vw';
+      ff.style.animationDelay = Math.random() * 6 + 's';
+      fireflies.appendChild(ff);
+    }
+
+    // Palabras románticas personalizadas
+    const words = ["💜 Amor", "✨ Luz", "🌟 Eterno", "💫 Brilla", "❤️ Corazón", "🕊️ Paz", "🌙 Siempre", "💖 Edward", "⭐ Night"];
+    setInterval(() => {
+      const word = document.createElement('div');
+      word.classList.add('floating-word');
+      word.textContent = words[Math.floor(Math.random() * words.length)];
+      word.style.left = Math.random() * 100 + 'vw';
+      word.style.animation = `fall-sway ${8 + Math.random() * 10}s linear`;
+      document.getElementById('floatingElements').appendChild(word);
+      setTimeout(() => word.remove(), 15000);
+    }, 2000);
+
+    // Girasol explosión
+    function createSunflowerExplosion(x, y) {
+      for (let i = 0; i < 20; i++) {
+        const sunflower = document.createElement('div');
+        sunflower.classList.add('sunflower');
+        sunflower.style.left = x + 'px';
+        sunflower.style.top = y + 'px';
+        const angle = Math.random() * 360;
+        const distance = 50 + Math.random() * 100;
+        const tx = Math.cos(angle) * distance;
+        const ty = Math.sin(angle) * distance;
+        sunflower.animate([
+          { transform: 'translate(0, 0) scale(0)', opacity: 1 },
+          { transform: `translate(${tx}px, ${ty}px) scale(1)`, opacity: 0 }
+        ], { duration: 2000, easing: 'ease-out' });
+        document.getElementById('floatingElements').appendChild(sunflower);
+        setTimeout(() => sunflower.remove(), 2000);
+      }
+    }
+
+    // Tocar pantalla
+    document.body.addEventListener('touchstart', (e) => {
+      const touch = e.touches[0];
+      createSunflowerExplosion(touch.clientX, touch.clientY);
+      if (effectsEnabled && music.paused) music.play();
+    });
+
+    // Menú
+    document.getElementById('menuBtn').addEventListener('click', () => {
+      document.getElementById('menu').classList.add('open');
+    });
+
+    // Tema
+    function setTheme(theme) {
+      document.body.className = `theme-${theme}`;
+    }
+
+    // Música
+    function toggleMusic() {
+      if (music.paused) music.play().catch(() => alert("Activa el sonido"));
+      else music.pause();
+    }
+
+    // Brillo
+    function adjustBrightness(value) {
+      document.body.style.filter = `brightness(${value}%)`;
+    }
+
+    // Tamaño letra
+    function changeFontSize(scale) {
+      document.body.style.fontSize = `${parseFloat(scale) * 16}px`;
+    }
+
+    function enableTouchEffects() {
+      effectsEnabled = true;
+      alert("✨ Efectos activados");
+    }
+
+    // Carta personalizada
+    setTimeout(() => {
+      document.querySelector('.ramo').classList.add('ramo--visible');
+      setTimeout(() => {
+        const letterContainer = document.getElementById('letter');
+        letterContainer.classList.add('visible');
+        const message = `💜 Para ti, mi amor eterno 💜
+
+Te regalo flores moradas,
+un pedacito de mi corazón
+para tu vida.
+
+Que cada rayo de luz,
+cada hoja, cada pétalo,
+te recuerde cuánto vales.
+
+Con un amor que brilla
+tan fuerte como las estrellas,
+y tan puro como esta noche.
+
+Eres mi razón de ser,
+mi inspiración diaria,
+mi Edward-Night favorito.
+
+🌟 Con todo mi amor,
+siempre tuyo. 🌟`;
+
+        const letterText = document.getElementById('letter-text');
+        let i = 0;
+        function typeWriter() {
+          if (i < message.length) {
+            letterText.textContent += message.charAt(i);
+            i++;
+            setTimeout(typeWriter, 60);
+          }
+        }
+        typeWriter();
+      }, 1200);
+    }, 2500);
+  </script>
+</body>
+</html>
